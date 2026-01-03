@@ -1,70 +1,142 @@
-# Getting Started with Create React App
+# Technician Appointment System - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React-based frontend application for managing technician service appointments with a modern, responsive UI.
+
+## Features
+
+- Full CRUD operations for appointments
+- Dynamic "Days Until Appointment" calculation
+- Modal-based forms for add/edit operations
+- Confirmation dialogs for delete operations
+- Toast notifications for user feedback
+- Responsive design for mobile and desktop
+- Form validation with error messages
+- Status badges with color coding
+- Sortable appointment list
+
+## Technology Stack
+
+- React.js 18
+- CSS3 (No external UI libraries)
+- Fetch API for HTTP requests
+
+## Key Components
+
+1. **App.jsx** - Main application component with state management
+2. **AppointmentList.jsx** - Table display with days calculation
+3. **AppointmentModal.jsx** - Form for creating/editing appointments
+4. **ConfirmModal.jsx** - Confirmation dialog for deletions
+5. **Toast.jsx** - Success/error notifications
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone <your-frontend-repo-url>
+cd tas-frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm start
+```
+
+The app will open at `http://localhost:3000`
+
+## Configuration
+
+The API URL is configured in `App.jsx`:
+```javascript
+const API_URL = 'http://localhost:5000/api';
+```
+
+Make sure the backend server is running before starting the frontend.
+
+## Features in Detail
+
+### Days Until Appointment
+- Automatically calculated on the frontend
+- Shows "Today", "Tomorrow", or "In X days"
+- Shows "X days ago" for past appointments
+
+### Form Validation
+- Required field validation
+- Date validation (no past dates)
+- Service charge validation (non-negative)
+- Real-time error messages
+
+### Status Color Coding
+- **Scheduled** - Blue
+- **In Progress** - Orange
+- **Completed** - Green
+- **Cancelled** - Red
+
+### Responsive Design
+- Mobile-friendly table with horizontal scroll
+- Responsive modals
+- Touch-friendly buttons
+- Adaptive layouts for different screen sizes
+
+## Project Structure
+
+```
+tas-frontend/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── AppointmentList.jsx
+│   │   ├── AppointmentList.css
+│   │   ├── AppointmentModal.jsx
+│   │   ├── AppointmentModal.css
+│   │   ├── ConfirmModal.jsx
+│   │   ├── ConfirmModal.css
+│   │   ├── Toast.jsx
+│   │   └── Toast.css
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.js
+│   └── index.css
+├── package.json
+├── .gitignore
+└── README.md
+```
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs the app in development mode at http://localhost:3000
 
 ### `npm run build`
+Builds the app for production to the `build` folder
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### `npm test`
+Launches the test runner
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Browser Support
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
-### `npm run eject`
+## Screenshots
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The application includes:
+- Clean, modern UI with card-based layout
+- Color-coded status badges
+- Smooth animations and transitions
+- Professional form inputs with validation
+- Responsive table layout
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Notes
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Ensure backend is running on port 5000
+- No external CSS frameworks used
+- All styling is custom CSS
+- Toast notifications auto-dismiss after 3 seconds
